@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Francis Yeboah Adom — AI Researcher · Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: {
+                950: "#030303",
+                900: "#050505",
+                800: "#0b0b0b",
+                700: "#101010",
+                600: "#141414",
+                500: "#1c1c1c",
+                400: "#262626",
+              },
+              fog: {
+                100: "#f4f4f4",
+                200: "#cfcfcf",
+                300: "#8b8b8b",
+                400: "#5a5a5a",
+              },
+              acid: { DEFAULT: "#00ff99", mid: "#00c878", dim: "#0a3d2c" },
+            },
+            fontFamily: {
+              sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ['"Geist Mono"', "ui-monospace", "monospace"],
+              serif: ['"Instrument Serif"', "ui-serif", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        background: #050505;
+        color: #f4f4f4;
+      }
+      body {
+        font-family: "Geist", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: #00ff99;
+        color: #050505;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      /* subtle grid for hero */
+      .bg-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+      }
+      .bg-dots {
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1px
+        );
+        background-size: 22px 22px;
+      }
+      /* marquee */
+      @keyframes marquee-x {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-track {
+        animation: marquee-x 50s linear infinite;
+        width: max-content;
+      }
+      .marquee-track:hover {
+        animation-play-state: paused;
+      }
+      /* scan glitch strips */
+      .scanlines::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0 1px,
+          transparent 1px 4px
+        );
+        mix-blend-mode: overlay;
+      }
+      .glitch-strip {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 255, 153, 0.35),
+          transparent
+        );
+        filter: blur(0.5px);
+      }
+      .ring-acid {
+        box-shadow:
+          0 0 0 1px rgba(0, 255, 153, 0.35),
+          0 12px 60px -20px rgba(0, 255, 153, 0.25);
+      }
+      /* hide scrollbars for marquee container */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        scrollbar-width: none;
+      }
+      /* link underline anim */
+      .link-line {
+        position: relative;
+      }
+      .link-line::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 1px;
+        background: #00ff99;
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .link-line:hover::after {
+        transform: scaleX(1);
+      }
+      .noise {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+      }
+      /* Reveal-on-scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+      /* Hero portrait — soft fade into background, no hard edges */
+      .portrait-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 22%;
+        filter: grayscale(100%) contrast(1.08) brightness(0.95);
+        -webkit-mask-image:
+          radial-gradient(
+            ellipse 72% 88% at 60% 42%,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 1) 38%,
+            rgba(0, 0, 0, 0.78) 62%,
+            rgba(0, 0, 0, 0.32) 84%,
+            rgba(0, 0, 0, 0) 100%
+          ),
+          linear-gradient(to left, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+        mask-image:
+          radial-gradient(
+            ellipse 72% 88% at 60% 42%,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 1) 38%,
+            rgba(0, 0, 0, 0.78) 62%,
+            rgba(0, 0, 0, 0.32) 84%,
+            rgba(0, 0, 0, 0) 100%
+          ),
+          linear-gradient(to left, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      .portrait-glow {
+        position: absolute;
+        inset: 8% -6% 0 10%;
+        background:
+          radial-gradient(
+            ellipse 55% 50% at 58% 38%,
+            rgba(0, 255, 153, 0.1),
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 80% 100% at 62% 60%,
+            rgba(255, 255, 255, 0.04),
+            transparent 70%
+          );
+        pointer-events: none;
+        filter: blur(8px);
+      }
+    </style>
+
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      // Framer Motion removed (esm.sh ships its own React copy → useContext null).
+      // Reveals are CSS + IntersectionObserver instead.
+    </script>
+  </head>
+  <body class="bg-ink-900 text-fog-100 font-sans">
+    <div id="root"></div>
+
+    <script
+      type="text/babel"
+      data-presets="env,react"
+      src="portfolio-data.js"
+    ></script>
+    <script
+      type="text/babel"
+      data-presets="env,react"
+      src="portfolio-ui.js"
+    ></script>
+    <script
+      type="text/babel"
+      data-presets="env,react"
+      src="portfolio-sections.js"
+    ></script>
+    <script
+      type="text/babel"
+      data-presets="env,react"
+      src="portfolio-app.js"
+    ></script>
+  </body>
+</html>
